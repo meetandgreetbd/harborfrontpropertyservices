@@ -1,0 +1,6 @@
+{
+  "_note": "First admin login, created by the seed and on deploy if it does not exist yet. Only a bcrypt hash is stored; change the password in Admin > Profile after first login.",
+  "email": "admin@harborfrontpropertyservices.com",
+  "name": "Admin",
+  "passwordHash": "$2b$12$AyiUNXcYBvlIxuyrJe8i4O/UnoDvI4GRxlNr03bIzMWmFznnKjiL6"
+}

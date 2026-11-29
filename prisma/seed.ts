@@ -4,6 +4,8 @@
  * Safe to re-run: existing rows (matched by slug) are updated, not duplicated.
  */
 import "dotenv/config";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { db } from "../lib/db";
 import { services, serviceCategories } from "./seed-data/services";
 import { areas } from "./seed-data/areas";
@@ -121,6 +123,20 @@ async function main() {
     { weekday: 6, isOpen: true, startTime: "08:00", endTime: "13:00" },
   ];
   for (const h of hours) await db.workingHours.upsert({ where: { weekday: h.weekday }, update: {}, create: h });
+
+  // First admin login from prisma/seed-data/admin.json (bcrypt hash only, no plain password).
+  // Create-only: an existing account (and a password changed later in the admin) is left alone.
+  const admin = JSON.parse(readFileSync(join(process.cwd(), "prisma/seed-data/admin.json"), "utf8")) as {
+    email: string;
+    name: string;
+    passwordHash: string;
+  };
+  const exists = await db.user.findUnique({ where: { email: admin.email } });
+  if (exists) console.log(`Admin ${admin.email} already exists, left unchanged.`);
+  else {
+    await db.user.create({ data: { email: admin.email, name: admin.name, passwordHash: admin.passwordHash, role: "admin" } });
+    console.log(`Created admin ${admin.email}.`);
+  }
 
   console.log(`Seeded ${catIds.size} categories, ${ids.size} services, ${areas.length} service areas.`);
 }

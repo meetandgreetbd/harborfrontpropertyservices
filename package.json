@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/check-db.mjs && node scripts/bootstrap-admin.mjs && next build --webpack",
+    "build": "node scripts/deployment-id.mjs && node scripts/check-db.mjs && node scripts/bootstrap-admin.mjs && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",

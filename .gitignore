@@ -52,3 +52,6 @@ next-env.d.ts
 
 # Uploaded images (admin service photos) — back these up with the database
 /uploads/
+
+# written at build time
+/deployment-id.txt

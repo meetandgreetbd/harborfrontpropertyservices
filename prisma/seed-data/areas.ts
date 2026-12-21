@@ -1,9 +1,7 @@
 /**
- * Service-area (city) pages. Each city needs UNIQUE copy — real neighborhoods,
- * ZIP codes and local conditions. Pages with `draft: true` render with
- * `noindex` and are left out of the sitemap and hub until they're written.
- *
- * TODO(owner): replace the example below with your real cities.
+ * The Central Texas counties Harborfront covers (same coverage as Lonecrest), created by the seed
+ * as service areas (/service-areas/<slug>). Edit, hide or add counties in Admin → Service areas.
+ * The seed only creates an area whose slug is missing: edits made in Admin are kept.
  */
 export type Area = {
   slug: string;
@@ -13,28 +11,35 @@ export type Area = {
   intro: string;
   neighborhoods: string[];
   zips: string[];
-  localNotes: string[]; // weather, housing stock, local rules — what makes this city different
+  localNotes: string[]; // weather, housing stock, local rules — what makes this area different
   featuredServices: string[];
 };
 
-export const areas: Area[] = [
-  {
-    slug: "example-city",
-    city: "Example City",
-    region: "ST",
-    draft: true,
-    intro:
-      "TODO: two or three sentences about working in this city — the kind of properties you maintain here and how quickly you can get there.",
-    neighborhoods: ["Neighborhood one", "Neighborhood two", "Neighborhood three"],
-    zips: ["00000", "00001"],
-    localNotes: [
-      "TODO: local weather issue (e.g. freeze/thaw, storm season)",
-      "TODO: housing stock (e.g. older homes, lots of duplexes)",
-      "TODO: local rule (e.g. rental registration, vacant-property ordinance)",
-    ],
-    featuredServices: ["property-maintenance", "turnover-make-ready", "secure-and-stabilize", "landscaping-lawn-care"],
-  },
+const FEATURED = ["property-maintenance", "property-inspections", "turnover-make-ready", "secure-and-stabilize", "landscaping-lawn-care", "debris-trash-removal"];
+
+const COUNTIES: [name: string, towns: string[]][] = [
+  ["Travis", ["Austin", "Pflugerville", "Manor", "Lakeway", "Bee Cave", "Lago Vista"]],
+  ["Williamson", ["Round Rock", "Georgetown", "Cedar Park", "Leander", "Hutto", "Taylor"]],
+  ["Hays", ["San Marcos", "Kyle", "Buda", "Dripping Springs", "Wimberley"]],
+  ["Bastrop", ["Bastrop", "Elgin", "Smithville"]],
+  ["Caldwell", ["Lockhart", "Luling", "Martindale"]],
+  ["Burnet", ["Burnet", "Marble Falls", "Bertram", "Granite Shoals"]],
+  ["Blanco", ["Blanco", "Johnson City", "Round Mountain"]],
 ];
+
+export const areas: Area[] = COUNTIES.map(([name, towns]) => ({
+  slug: `${name.toLowerCase()}-tx`,
+  city: name,
+  region: "TX",
+  intro: `Harborfront Property Services handles property maintenance, repairs, inspections, turnovers and lawn care for property managers, lenders, investors and owners in ${name} County, Texas. Contact us to confirm service availability for your ZIP code.`,
+  neighborhoods: towns,
+  zips: [],
+  localNotes: [],
+  featuredServices: FEATURED,
+}));
+
+/** The placeholder city from the first draft. The seed deletes it. */
+export const retiredAreaSlugs = ["example-city"];
 
 export const publishedAreas = areas.filter((a) => !a.draft);
 

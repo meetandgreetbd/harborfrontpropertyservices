@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { db } from "../lib/db";
 import { services, serviceCategories } from "./seed-data/services";
 import { areas } from "./seed-data/areas";
+import { syncAreas } from "./sync-areas";
 import { slugify } from "../lib/catalog";
 import type { BookingMode, PriceType } from "../lib/generated/prisma/enums";
 
@@ -97,24 +98,9 @@ async function main() {
     });
   }
 
-  // Service areas
-  for (const [i, a] of areas.entries()) {
-    const data = {
-      city: a.city,
-      region: a.region,
-      intro: a.intro,
-      neighborhoods: a.neighborhoods,
-      zipCodes: a.zips,
-      localNotes: a.localNotes,
-      isPublished: !a.draft,
-      sortOrder: i,
-    };
-    const row = await db.serviceArea.upsert({ where: { slug: a.slug }, update: data, create: { slug: a.slug, ...data } });
-    await db.serviceAreaService.deleteMany({ where: { areaId: row.id } });
-    await db.serviceAreaService.createMany({
-      data: a.featuredServices.filter((s) => ids.has(s)).map((s, j) => ({ areaId: row.id, serviceId: ids.get(s)!, sortOrder: j })),
-    });
-  }
+  // Service areas (the counties), create-only: see prisma/sync-areas.ts.
+  const areaResult = await syncAreas(db);
+  if (areaResult.deleted) console.log(`Deleted ${areaResult.deleted} placeholder service area(s).`);
 
   // Working hours for online booking (match the hours shown on the website). Only created if missing.
   const hours = [

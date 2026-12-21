@@ -6,7 +6,7 @@ import { Check, Clock } from "lucide-react";
 import { getServiceBySlug, getServiceSlugs } from "@/lib/data/catalog";
 import { bookingModeLabel, formatPrice, priceTypeLabel } from "@/lib/catalog";
 import { site } from "@/lib/site";
-import { PhoneLink } from "@/components/ui/ContactInfo";
+import { IfPhone, PhoneLink } from "@/components/ui/ContactInfo";
 import { pageMeta } from "@/lib/seo";
 import { serviceSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -64,7 +64,7 @@ async function ServiceContent({ params }: { params: Promise<{ slug: string }> })
         eyebrow={service.category}
         title={
           <>
-            {service.name} <span className="text-brand-700">in {site.primaryCity}</span>
+            {service.name} in {site.primaryCity}
           </>
         }
         lead={<p>{service.shortDescription}</p>}
@@ -85,7 +85,7 @@ async function ServiceContent({ params }: { params: Promise<{ slug: string }> })
                 <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                   {service.included.map((item) => (
                     <li key={item} className="flex gap-3 text-[1rem] leading-snug">
-                      <Check size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-brand-700" aria-hidden="true" />
+                      <Check size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-night" aria-hidden="true" />
                       {item}
                     </li>
                   ))}
@@ -134,11 +134,11 @@ async function ServiceContent({ params }: { params: Promise<{ slug: string }> })
               <div>
                 <h2 className="h-card text-night">Pricing</h2>
                 <p className="mt-4 flex flex-wrap items-center gap-3">
-                  <span className="inline-block border border-brand/60 px-2.5 py-1 text-[0.8rem] uppercase tracking-[0.12em] text-brand-700">
+                  <span className="inline-block rounded-[6px] border border-line px-2.5 py-1 text-[0.85rem] font-medium text-muted">
                     {priceTypeLabel(service.priceType)}
                   </span>
                   {service.basePrice != null && service.priceType !== "QUOTE" && (
-                    <span className="tabular font-display text-2xl text-night">
+                    <span className="tabular text-2xl font-semibold text-night">
                       {formatPrice(service.priceType, service.basePrice)}
                     </span>
                   )}
@@ -186,8 +186,10 @@ async function ServiceContent({ params }: { params: Promise<{ slug: string }> })
                 Get a price for {service.name.toLowerCase()}
               </h2>
               <p className="mt-2 text-[0.95rem] text-muted">
-                Tell us about the job and the date you&apos;d like. Prefer to talk? Call{" "}
-                <PhoneLink className="tabular font-semibold text-night underline" />
+                Tell us about the job and the date you&apos;d like.
+                <IfPhone>
+                  {" "}Prefer to talk? Call <PhoneLink className="tabular font-semibold text-night underline" />
+                </IfPhone>
               </p>
               <div className="mt-6">
                 {/* Every service page: one quote form with a preferred date (no availability calendar). */}

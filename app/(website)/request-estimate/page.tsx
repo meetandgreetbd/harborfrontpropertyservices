@@ -1,4 +1,4 @@
-import { PhoneLink } from "@/components/ui/ContactInfo";
+import { IfPhone, PhoneLink } from "@/components/ui/ContactInfo";
 import { seoFor } from "@/lib/seo";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { QuoteForm } from "@/components/forms/QuoteForm";
@@ -13,7 +13,7 @@ export default function RequestEstimatePage() {
       <PageHeader
         crumbs={[{ name: "Request a quote", path: "/request-estimate" }]}
         eyebrow="Free quote"
-        title="Tell us about the job."
+        title="Tell us about the job"
         lead={<p>The more detail, the more accurate the price. For bigger jobs we&apos;ll arrange a quick visit first.</p>}
       />
       <section className="py-16 md:py-20">
@@ -28,10 +28,12 @@ export default function RequestEstimatePage() {
               <li><span className="font-medium text-night">2.</span> Small jobs get a price by email. Bigger ones get a short site visit.</li>
               <li><span className="font-medium text-night">3.</span> You approve the quote, we book a date. Nothing starts without your OK.</li>
             </ol>
-            <p className="mt-10 border-t border-line pt-6 text-[0.95rem] text-muted">
-              Urgent? Call{" "}
-              <PhoneLink className="tabular font-medium text-night underline" />
-            </p>
+            <IfPhone>
+              <p className="mt-10 border-t border-line pt-6 text-[0.95rem] text-muted">
+                Urgent? Call{" "}
+                <PhoneLink className="tabular font-medium text-night underline" />
+              </p>
+            </IfPhone>
           </aside>
         </div>
       </section>

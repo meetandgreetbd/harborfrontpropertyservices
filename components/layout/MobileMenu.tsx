@@ -42,32 +42,34 @@ export function MobileMenu({ phone, phoneHref }: { phone: string; phoneHref: str
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="animate-fade-up fixed inset-x-0 top-[4.5rem] bottom-0 z-50 overflow-y-auto border-t border-line bg-white px-5 pb-10 pt-6 shadow-xl lg:hidden"
+          className="animate-fade-up fixed inset-x-0 top-[4.5rem] bottom-0 z-50 overflow-y-auto border-t border-line bg-white px-5 pb-10 pt-6 lg:hidden"
         >
           <ul className="divide-y divide-line">
             {mainNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="block py-4 font-display text-2xl text-night">
+                <Link href={item.href} className="block py-4 text-2xl font-medium text-night">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/work-order" className="block py-4 font-display text-2xl text-night">
+              <Link href="/work-order" className="block py-4 text-2xl font-medium text-night">
                 Submit a work order
               </Link>
             </li>
           </ul>
           <div className="mt-8 flex flex-col gap-3">
-            <Link href="/book" className="bg-brand-gradient rounded-full px-5 py-4 text-center font-semibold text-white">
+            <Link href="/book" className="rounded-[10px] bg-night px-5 py-4 text-center font-medium text-white">
               Book online
             </Link>
-            <Link href="/request-estimate" className="rounded-full bg-night px-5 py-4 text-center font-semibold text-white">
+            <Link href="/request-estimate" className="rounded-[10px] border border-line px-5 py-4 text-center font-medium text-night">
               Request a quote
             </Link>
-            <a href={phoneHref} className="rounded-full border border-line px-5 py-4 text-center font-semibold text-night">
-              Call {phone}
-            </a>
+            {phone && (
+              <a href={phoneHref} className="rounded-[10px] border border-line px-5 py-4 text-center font-medium text-night">
+                Call {phone}
+              </a>
+            )}
           </div>
         </nav>,
           document.body,

@@ -144,22 +144,21 @@ export function LeadForm({
           type="submit"
           disabled={pending}
           className={clsx(
-            "bg-brand-gradient group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 font-semibold text-white",
-            "shadow-[0_10px_30px_-10px_rgb(37_99_235/0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-10px_rgb(37_99_235/0.9)]",
-            "active:scale-[0.98] disabled:translate-y-0 disabled:opacity-60",
+            "group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] bg-night px-6 py-3.5 font-medium text-white",
+            "transition-[background-color,transform] duration-150 hover:bg-night-600 active:scale-[0.98] disabled:opacity-60",
             compact ? "w-full" : "sm:w-auto",
           )}
         >
           {pending ? (
             <Loader2 size={18} className="animate-spin" aria-hidden="true" />
           ) : (
-            <Send size={17} className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" aria-hidden="true" />
+            <Send size={16} aria-hidden="true" />
           )}
           {pending ? "Sending…" : kind === "work-order" ? "Submit work order" : "Send request"}
         </button>
         <p className={clsx("flex items-center gap-1.5 text-[0.84rem] text-muted", compact && "justify-center")}>
-          <ShieldCheck size={15} className="shrink-0 text-brand" aria-hidden="true" />
-          Reply within one business day. No spam, ever.
+          <ShieldCheck size={16} className="shrink-0 text-muted" aria-hidden="true" />
+          Reply within one business day. No spam
         </p>
       </div>
     </form>

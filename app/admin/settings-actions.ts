@@ -24,7 +24,15 @@ const url = z
   .refine((v) => v === "" || /^https?:\/\/[^\s]+\.[^\s]+/i.test(v), "Use a full link starting with https://");
 
 const siteInfoSchema = z.object({
-  phone: z.string().trim().min(7, "Enter the business phone").max(40),
+  phone: z
+    .string()
+    .trim()
+    .max(40)
+    .refine((v) => v.length > 0, "Enter the business phone")
+    .refine((v) => {
+      const digits = v.replace(/\D/g, "").length;
+      return v === "" || (v.startsWith("+") ? digits >= 8 && digits <= 15 : digits === 10);
+    }, "Check the number: 10 digits for US/Canada, or the full number after the country code"),
   email: z.email("Enter a valid email").max(200),
   street: text(200),
   city: text(100),

@@ -16,7 +16,7 @@ export default async function ServicesPage() {
       <PageHeader
         crumbs={[{ name: "Services", path: "/services" }]}
         eyebrow="Services"
-        title="Everything we do, in one place."
+        title="Everything we do, in one place"
         lead={
           <p>
             If what you need isn&apos;t listed, ask anyway. If it&apos;s not something we do well, we&apos;ll tell you and
@@ -30,9 +30,9 @@ export default async function ServicesPage() {
           {groups.map(({ category, services }) => (
             <section key={category} aria-label={category}>
               <Reveal className="mb-7 flex items-center gap-4">
-                <h2 className="font-display text-[1.5rem] font-extrabold text-night">{category}</h2>
-                <span className="h-px flex-1 bg-gradient-to-r from-brand-100 to-transparent" aria-hidden="true" />
-                <span className="rounded-full bg-brand-50 px-3 py-1 text-[0.8rem] font-semibold text-brand">{services.length}</span>
+                <h2 className="text-[1.5rem] font-semibold tracking-[-0.02em] text-night">{category}</h2>
+                <span className="h-px flex-1 bg-line" aria-hidden="true" />
+                <span className="tabular text-[0.9rem] text-muted">{services.length} services</span>
               </Reveal>
               <ServiceCards items={services} />
             </section>

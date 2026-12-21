@@ -7,6 +7,7 @@ import { saveSiteInfo, saveTracking } from "@/app/admin/settings-actions";
 import type { FormState } from "@/lib/validations/catalog";
 import type { DayHours, SocialKey } from "@/lib/data/settings";
 import { Card, ErrorText, Field, TextArea, Toggle, inputCls } from "./form";
+import { PhoneField } from "./PhoneField";
 
 const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MON_FIRST = [1, 2, 3, 4, 5, 6, 0];
@@ -77,7 +78,7 @@ export function SiteInfoForm({
     <form onSubmit={onSubmit} noValidate className="space-y-6">
       <Card title="Contact details" description="Shown in the header, contact page, call buttons and Google's business listing data (schema).">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Business phone" name="phone" type="tel" defaultValue={values.phone} error={err("phone")} placeholder="(555) 123-4567" />
+          <PhoneField defaultValue={values.phone} error={err("phone")} />
           <Field label="Public email" name="email" type="email" defaultValue={values.email} error={err("email")} placeholder="office@yourdomain.com" />
         </div>
       </Card>

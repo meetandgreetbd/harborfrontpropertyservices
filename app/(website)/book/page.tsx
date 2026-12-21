@@ -16,7 +16,7 @@ export default function BookPage({ searchParams }: PageProps<"/book">) {
       <PageHeader
         crumbs={[{ name: "Book online", path: "/book" }]}
         eyebrow="Online booking"
-        title="Book a visit in under a minute."
+        title="Book a visit in under a minute"
         lead={<p>Choose a service, pick a date, and you&apos;re done — we&apos;ll arrange the arrival time with you. Prefer to talk? Call <PhoneText />.</p>}
       />
       <section className="bg-canvas-2 py-12 md:py-16">

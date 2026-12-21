@@ -16,7 +16,7 @@ export function FaqList({ faqs, withSchema = true }: { faqs: { q: string; a: str
               <Plus
                 size={20}
                 strokeWidth={1.5}
-                className="mt-0.5 shrink-0 text-brand-700 transition-transform duration-200 group-open:rotate-45"
+                className="mt-0.5 shrink-0 text-night/60 transition-transform duration-200 group-open:rotate-45"
                 aria-hidden="true"
               />
             </summary>

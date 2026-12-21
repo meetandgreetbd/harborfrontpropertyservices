@@ -15,7 +15,7 @@ export function localBusinessSchema(info: SiteInfo, publishedAreas: AreaSummary[
     name: site.name,
     legalName: site.legalName,
     url: site.url,
-    telephone: info.phone,
+    telephone: info.phone || undefined,
     email: info.email,
     description: site.description,
     address: {

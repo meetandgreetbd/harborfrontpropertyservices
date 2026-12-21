@@ -18,7 +18,7 @@ export default async function FaqPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ name: "FAQ", path: "/faq" }]} eyebrow="FAQ" title="Questions we get asked a lot." />
+      <PageHeader crumbs={[{ name: "FAQ", path: "/faq" }]} eyebrow="FAQ" title="Questions we get asked a lot" />
 
       <div className="container-x space-y-20 py-20 md:py-24">
         <section className="grid gap-10 md:grid-cols-12">

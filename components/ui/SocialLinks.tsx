@@ -43,8 +43,8 @@ export async function SocialLinks({ tone = "light", className }: { tone?: "light
               aria-label={n.label}
               title={n.label}
               className={clsx(
-                "flex h-9 w-9 items-center justify-center rounded-full transition-all duration-200 hover:-translate-y-0.5",
-                tone === "light" ? "bg-white/10 text-white/80 hover:bg-brand hover:text-white" : "border border-line bg-white text-night hover:border-brand hover:bg-brand hover:text-white",
+                "flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-150",
+                tone === "light" ? "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white" : "border border-line bg-white text-night hover:border-night/30",
               )}
             >
               {Icon ? (

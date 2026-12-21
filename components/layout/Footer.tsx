@@ -16,15 +16,14 @@ async function CopyrightYear() {
 export async function Footer() {
   const [services, publishedAreas] = await Promise.all([getServices(), getPublishedAreas()]);
   return (
-    <footer className="relative isolate overflow-hidden bg-night text-white/80">
-      <div aria-hidden="true" className="absolute -left-40 -top-40 -z-10 h-96 w-96 rounded-full bg-brand/20 blur-3xl" />
+    <footer className="bg-night text-white/80">
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <Logo tone="light" />
           <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed text-white/70">{site.tagline} Maintenance, repairs and preservation, done properly and photographed every time.</p>
           <Link
             href="/book"
-            className="bg-brand-gradient mt-7 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[0.9rem] font-semibold text-white shadow-[0_10px_30px_-10px_rgb(37_99_235/0.8)] transition-transform hover:-translate-y-0.5"
+            className="mt-7 inline-flex items-center gap-2 rounded-[10px] bg-white px-5 py-2.5 text-[0.9rem] font-medium text-night transition-colors hover:bg-white/90"
           >
             <CalendarCheck size={16} /> Book online
           </Link>
@@ -38,9 +37,9 @@ export async function Footer() {
             </FooterLink>
           ))}
           <li>
-            <Link href="/services" className="group inline-flex items-center gap-1.5 font-semibold text-brand-400 transition-colors hover:text-white">
+            <Link href="/services" className="group inline-flex items-center gap-1.5 font-medium text-white transition-colors hover:text-white/80">
               View all services
-              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </li>
         </FooterCol>
@@ -53,7 +52,7 @@ export async function Footer() {
           ))}
           {publishedAreas.length > 0 && (
             <>
-              <li className="pt-4 text-[0.75rem] uppercase tracking-[0.14em] text-brand-400">Areas</li>
+              <li className="pt-4 text-[0.85rem] font-medium text-white/50">Areas</li>
               {publishedAreas.map((a) => (
                 <FooterLink key={a.slug} href={`/service-areas/${a.slug}`}>
                   {a.city}
@@ -96,7 +95,7 @@ export async function Footer() {
 function FooterCol({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
     <div className={className}>
-      <h2 className="font-sans text-[0.75rem] font-medium uppercase tracking-[0.14em] text-brand-400">{title}</h2>
+      <h2 className="font-sans text-[0.85rem] font-medium tracking-normal text-white/50">{title}</h2>
       <ul className="mt-5 space-y-2.5 text-[0.95rem]">{children}</ul>
     </div>
   );
@@ -105,7 +104,7 @@ function FooterCol({ title, className, children }: { title: string; className?: 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-canvas/75 transition-colors hover:text-canvas">
+      <Link href={href} className="text-canvas/90 transition-colors hover:text-white">
         {children}
       </Link>
     </li>

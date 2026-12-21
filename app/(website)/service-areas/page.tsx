@@ -34,8 +34,8 @@ export default async function ServiceAreasPage() {
               <ul className="divide-y divide-line border-y border-line">
                 {publishedAreas.map((a) => (
                   <li key={a.slug}>
-                    <Link href={`/service-areas/${a.slug}`} className="flex items-baseline justify-between py-4 hover:text-brand-700">
-                      <span className="font-display text-xl text-night">{a.city}</span>
+                    <Link href={`/service-areas/${a.slug}`} className="flex items-baseline justify-between py-4 hover:text-night/70">
+                      <span className="text-xl font-medium text-night">{a.city}</span>
                       <span className="tabular text-[0.85rem] text-muted">{a.zipCodes.slice(0, 3).join(", ")}</span>
                     </Link>
                   </li>

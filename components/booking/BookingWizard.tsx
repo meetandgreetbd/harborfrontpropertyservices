@@ -7,12 +7,11 @@ import { ArrowLeft, ArrowRight, CalendarCheck, Check, Clock, Loader2, MapPin, Al
 import { createBooking, getAvailabilityAction, type BookingState } from "@/app/actions/booking";
 import type { BookableService, DayAvailability } from "@/lib/booking";
 import { formatPrice } from "@/lib/catalog";
-import { ServiceIcon } from "@/lib/service-icons";
 
 const steps = ["Service", "Option", "Date", "Your details", "Confirm"] as const;
 
 const input =
-  "mt-1.5 block w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.97rem] text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15";
+  "mt-1.5 block w-full rounded-[10px] border border-line bg-white px-4 py-3 text-[0.97rem] text-ink placeholder:text-muted/60 focus:border-night/40 focus:outline-none focus:ring-2 focus:ring-night/10";
 
 /** Customers choose a service, option and DAY only — the business arranges the arrival time afterwards. */
 export function BookingWizard({ services, initialSlug }: { services: BookableService[]; initialSlug?: string }) {
@@ -102,16 +101,16 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
               <li key={label} className="flex flex-1 items-center gap-2">
                 <span
                   className={clsx(
-                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[0.8rem] font-bold transition-all",
-                    done && "bg-brand text-white",
-                    current && "bg-brand-gradient text-white ring-4 ring-brand/20",
+                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[0.8rem] font-medium transition-colors",
+                    done && "bg-night/80 text-white",
+                    current && "bg-night text-white",
                     !done && !current && "bg-canvas-2 text-muted ring-1 ring-line",
                   )}
                   aria-current={current ? "step" : undefined}
                 >
                   {done ? <Check size={15} /> : i + 1}
                 </span>
-                <span className={clsx("hidden text-[0.82rem] font-semibold md:inline", current ? "text-night" : "text-muted")}>{label}</span>
+                <span className={clsx("hidden text-[0.85rem] font-medium md:inline", current ? "text-night" : "text-muted")}>{label}</span>
                 <span className="mx-1 hidden h-px flex-1 bg-line md:block" aria-hidden="true" />
               </li>
             );
@@ -122,7 +121,7 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
           {/* 1. Service */}
           {step === 0 && (
             <section>
-              <h2 className="font-display text-[1.6rem] font-extrabold text-night">What do you need?</h2>
+              <h2 className="text-[1.6rem] font-semibold tracking-[-0.02em] text-night">What do you need?</h2>
               <p className="mt-1 text-muted">Choose a service to see available dates.</p>
               <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {services.map((s) => (
@@ -138,18 +137,15 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
                       }}
                       className={clsx(
                         "card card-hover group flex h-full w-full items-start gap-4 p-5 text-left",
-                        serviceId === s.id && "border-brand ring-2 ring-brand/30",
+                        serviceId === s.id && "border-night ring-1 ring-night",
                       )}
                     >
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand transition-colors group-hover:bg-brand-gradient group-hover:text-white">
-                        <ServiceIcon name={s.icon} />
-                      </span>
                       <span className="flex-1">
-                        <span className="block font-display text-[1.05rem] font-bold text-night">{s.name}</span>
+                        <span className="block text-[1.05rem] font-semibold text-night">{s.name}</span>
                         <span className="mt-1 block text-[0.88rem] leading-snug text-muted">{s.shortDescription}</span>
-                        <span className="mt-3 flex flex-wrap gap-2 text-[0.75rem] font-semibold">
-                          <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand">{formatPrice(s.priceType as never, s.basePrice)}</span>
-                          <span className="rounded-full bg-canvas-2 px-2.5 py-1 text-muted">
+                        <span className="mt-3 flex flex-wrap gap-2 text-[0.8rem] font-medium">
+                          <span className="rounded-[6px] bg-canvas-2 px-2 py-1 text-night">{formatPrice(s.priceType as never, s.basePrice)}</span>
+                          <span className="rounded-[6px] bg-canvas-2 px-2 py-1 text-muted">
                             {s.bookingMode === "INSTANT" ? "Instant confirmation" : s.bookingMode === "APPOINTMENT" ? "Assessment visit" : "We confirm within a day"}
                           </span>
                         </span>
@@ -165,7 +161,7 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
           {/* 2. Option */}
           {step === 1 && service && (
             <section>
-              <h2 className="font-display text-[1.6rem] font-extrabold text-night">{service.name}: choose an option</h2>
+              <h2 className="text-[1.6rem] font-semibold tracking-[-0.02em] text-night">{service.name}: choose an option</h2>
               <ul className="mt-6 grid gap-3">
                 {service.options.map((o) => (
                   <li key={o.id}>
@@ -179,7 +175,7 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
                       }}
                       className={clsx(
                         "card card-hover flex w-full items-center justify-between gap-4 p-5 text-left",
-                        optionId === o.id && "border-brand ring-2 ring-brand/30",
+                        optionId === o.id && "border-night ring-1 ring-night",
                       )}
                     >
                       <span>
@@ -192,7 +188,7 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
                             <Clock size={14} /> {o.durationMin} min
                           </span>
                         )}
-                        <span className="font-bold text-brand">{o.price != null ? formatPrice("FIXED" as never, o.price) : priceText(null)}</span>
+                        <span className="tabular font-semibold text-night">{o.price != null ? formatPrice("FIXED" as never, o.price) : priceText(null)}</span>
                       </span>
                     </button>
                   </li>
@@ -205,7 +201,7 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
           {/* 3. Date & time */}
           {step === 2 && service && (
             <section>
-              <h2 className="font-display text-[1.6rem] font-extrabold text-night">Pick a date</h2>
+              <h2 className="text-[1.6rem] font-semibold tracking-[-0.02em] text-night">Pick a date</h2>
               <p className="mt-1 text-muted">
                 Visit length about {duration >= 60 ? `${Math.round((duration / 60) * 10) / 10} hr` : `${duration} min`}. Choose the day you&apos;d like us to come —
                 we&apos;ll contact you to agree an arrival time.
@@ -216,7 +212,7 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
                   <Loader2 className="animate-spin" size={18} /> Checking availability…
                 </p>
               )}
-              {loadError && <p className="mt-6 rounded-xl bg-red-50 p-4 text-red-800">{loadError}</p>}
+              {loadError && <p className="mt-6 rounded-[10px] bg-red-50 p-4 text-red-800">{loadError}</p>}
 
               {days && days.length > 0 && (
                 <>
@@ -234,24 +230,24 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
                           disabled={!has}
                           onClick={() => setDate(d.date)}
                           className={clsx(
-                            "flex w-[4.6rem] shrink-0 flex-col items-center rounded-2xl border px-2 py-3 transition-all",
-                            sel && "border-transparent bg-brand-gradient text-white shadow-lg shadow-brand/30",
-                            !sel && has && "border-line bg-white text-night hover:border-brand hover:text-brand",
+                            "flex w-[4.6rem] shrink-0 flex-col items-center rounded-[10px] border px-2 py-3 transition-colors",
+                            sel && "border-night bg-night text-white",
+                            !sel && has && "border-line bg-white text-night hover:border-night/40",
                             !has && "cursor-not-allowed border-dashed border-line bg-canvas-2 text-muted/50",
                           )}
                         >
-                          <span className="text-[0.72rem] font-semibold uppercase tracking-wide opacity-80">{fmt.dayName.format(dt)}</span>
-                          <span className="font-display text-[1.45rem] font-extrabold leading-tight">{fmt.dayNum.format(dt)}</span>
+                          <span className="text-[0.75rem] font-medium opacity-70">{fmt.dayName.format(dt)}</span>
+                          <span className="tabular text-[1.4rem] font-semibold leading-tight">{fmt.dayNum.format(dt)}</span>
                           <span className="text-[0.7rem] opacity-80">{fmt.month.format(dt)}</span>
-                          <span className={clsx("mt-1 h-1.5 w-1.5 rounded-full", has ? (sel ? "bg-white" : "bg-brand") : "bg-transparent")} />
+                          <span className={clsx("mt-1 h-1.5 w-1.5 rounded-full", has ? (sel ? "bg-white" : "bg-emerald-600") : "bg-transparent")} />
                         </button>
                       );
                     })}
                   </div>
 
                   {date ? (
-                    <p className="mt-6 flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50/60 p-4 text-night" aria-live="polite">
-                      <CalendarCheck size={18} className="shrink-0 text-brand" />
+                    <p className="mt-6 flex items-center gap-2 rounded-[10px] border border-line bg-canvas-2 p-4 text-night" aria-live="polite">
+                      <CalendarCheck size={18} className="shrink-0 text-muted" aria-hidden="true" />
                       <span>
                         <strong>{fmt.full.format(ymdUtc(date))}</strong> — we&apos;ll confirm the arrival time with you.
                       </span>
@@ -280,7 +276,7 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
           {/* 4. Details */}
           {step === 3 && (
             <section>
-              <h2 className="font-display text-[1.6rem] font-extrabold text-night">Your details</h2>
+              <h2 className="text-[1.6rem] font-semibold tracking-[-0.02em] text-night">Your details</h2>
               <p className="mt-1 text-muted">So we can confirm the booking and find the property.</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <Input label="Full name" value={details.name} onChange={(v) => setDetails({ ...details, name: v })} autoComplete="name" error={state.fieldErrors?.name} />
@@ -316,7 +312,7 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
           {/* 5. Confirm */}
           {step === 4 && service && date && (
             <section>
-              <h2 className="font-display text-[1.6rem] font-extrabold text-night">Check and confirm</h2>
+              <h2 className="text-[1.6rem] font-semibold tracking-[-0.02em] text-night">Check and confirm</h2>
               <dl className="card mt-6 divide-y divide-line">
                 {[
                   ["Service", `${service.name}${option ? ` — ${option.name}` : ""}`],
@@ -341,7 +337,7 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
               {slotGone && (
                 <div className="mt-4">
                   <ErrorNote text={state.message!} />
-                  <button type="button" className="mt-3 font-semibold text-brand underline" onClick={() => { setDate(""); setDays(null); go(2); }}>
+                  <button type="button" className="mt-3 font-medium text-night underline underline-offset-4" onClick={() => { setDate(""); setDays(null); go(2); }}>
                     Choose another date
                   </button>
                 </div>
@@ -362,8 +358,8 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
       <aside className="lg:col-span-4">
         <div className="card sticky top-24 overflow-hidden">
           <div className="bg-night px-5 py-4 text-white">
-            <p className="text-[0.75rem] font-semibold uppercase tracking-wider text-brand-400">Your booking</p>
-            <p className="mt-1 font-display text-[1.1rem] font-bold">{service ? service.name : "Choose a service"}</p>
+            <p className="text-[0.85rem] font-medium text-white/60">Your booking</p>
+            <p className="mt-1 text-[1.1rem] font-semibold">{service ? service.name : "Choose a service"}</p>
           </div>
           <ul className="space-y-3 p-5 text-[0.92rem]">
             <SummaryRow icon={<CalendarCheck size={16} />} label={date ? fmt.full.format(ymdUtc(date)) : "Date not chosen yet"} muted={!date} />
@@ -381,11 +377,11 @@ export function BookingWizard({ services, initialSlug }: { services: BookableSer
 }
 
 const primaryBtn =
-  "inline-flex items-center gap-2 rounded-full bg-brand-gradient px-6 py-3 font-semibold text-white shadow-[0_10px_30px_-10px_rgb(37_99_235/0.7)] transition-all hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex items-center gap-2 rounded-[10px] bg-night px-6 py-3 font-medium text-white transition-[background-color,transform] duration-150 hover:bg-night-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45";
 
 function BackButton({ onClick, inline }: { onClick: () => void; inline?: boolean }) {
   return (
-    <button type="button" onClick={onClick} className={clsx("inline-flex items-center gap-1.5 font-semibold text-muted hover:text-night", !inline && "mt-6")}>
+    <button type="button" onClick={onClick} className={clsx("inline-flex items-center gap-1.5 font-medium text-muted hover:text-night", !inline && "mt-6")}>
       <ArrowLeft size={17} /> Back
     </button>
   );
@@ -393,7 +389,7 @@ function BackButton({ onClick, inline }: { onClick: () => void; inline?: boolean
 
 function ErrorNote({ text }: { text: string }) {
   return (
-    <p role="alert" className="mt-5 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-[0.92rem] text-red-800">
+    <p role="alert" className="mt-5 flex items-start gap-2 rounded-[10px] border border-red-200 bg-red-50 p-4 text-[0.92rem] text-red-800">
       <AlertCircle size={18} className="mt-0.5 shrink-0" /> {text}
     </p>
   );
@@ -402,7 +398,7 @@ function ErrorNote({ text }: { text: string }) {
 function SummaryRow({ icon, label, muted }: { icon: React.ReactNode; label: string; muted?: boolean }) {
   return (
     <li className={clsx("flex items-start gap-2.5", muted ? "text-muted" : "text-night")}>
-      <span className="mt-0.5 text-brand">{icon}</span>
+      <span className="mt-0.5 text-muted">{icon}</span>
       {label}
     </li>
   );

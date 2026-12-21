@@ -22,18 +22,20 @@ export default async function ContactPage() {
       <PageHeader
         crumbs={[{ name: "Contact", path: "/contact" }]}
         eyebrow="Contact"
-        title="Talk to a person, not a call center."
+        title="Talk to a person, not a call center"
         lead={<p>Call during office hours and you&apos;ll get someone who knows the jobs. Or send the form and we&apos;ll reply within one business day.</p>}
       />
 
       <section className="py-20 md:py-24">
         <div className="container-x grid gap-14 md:grid-cols-12">
           <div className="space-y-10 md:col-span-4">
-            <ContactItem icon={Phone} label="Phone">
-              <a href={info.phoneHref} className="tabular font-display text-2xl text-night">
-                {info.phone}
-              </a>
-            </ContactItem>
+            {info.phone && (
+              <ContactItem icon={Phone} label="Phone">
+                <a href={info.phoneHref} className="tabular text-2xl font-semibold text-night">
+                  {info.phone}
+                </a>
+              </ContactItem>
+            )}
             <ContactItem icon={Mail} label="Email">
               <a href={`mailto:${info.email}`} className="break-all text-night underline decoration-line underline-offset-4">
                 {info.email}

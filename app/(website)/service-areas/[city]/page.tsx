@@ -60,7 +60,7 @@ async function CityContent({ params }: { params: Promise<{ city: string }> }) {
             {area.localNotes.length > 0 && (
               <>
                 <h2 className="h-card text-night">Working in {area.city}</h2>
-                <ul className="mt-6 space-y-4 border-l border-brand pl-5 text-[1.02rem] text-ink/85">
+                <ul className="mt-6 space-y-4 border-l border-night/20 pl-5 text-[1.02rem] text-ink/85">
                   {area.localNotes.map((n) => (
                     <li key={n}>{n}</li>
                   ))}

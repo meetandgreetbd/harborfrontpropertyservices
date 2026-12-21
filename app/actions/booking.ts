@@ -4,7 +4,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { sendMail } from "@/lib/email";
 import { site } from "@/lib/site";
-import { getSiteInfo } from "@/lib/data/settings";
+import { getSiteInfo, sorry } from "@/lib/data/settings";
 import { blocksFor, getAvailability, getSlotRules, isUniqueViolation, newBookingRef, parseYmd, type DayAvailability } from "@/lib/booking";
 
 const DAYS_SHOWN = 21;
@@ -120,7 +120,7 @@ export async function createBooking(_prev: BookingState, fd: FormData): Promise<
     } catch (e) {
       if (isUniqueViolation(e)) continue; // slot taken a moment ago — try the next one that day
       console.error("[booking] failed", e);
-      return { status: "error", message: `Something went wrong. Please call us on ${(await getSiteInfo()).phone}.` };
+      return { status: "error", message: await sorry("Something went wrong.") };
     }
   }
   if (!booked) return { status: "error", message: "Sorry — that date just filled up. Please pick another." };
@@ -144,7 +144,7 @@ export async function createBooking(_prev: BookingState, fd: FormData): Promise<
       subject: `${instant ? "Booking confirmed" : "Booking request received"} — ${ref}`,
       text: `Hi ${d.name.split(" ")[0]},\n\n${
         instant ? "Your booking is confirmed." : "Thanks — we've received your booking request and will confirm it shortly (usually the same business day)."
-      }\n\nReference: ${ref}\nService: ${what}\nDate: ${when}\nAddress: ${d.address}\n\nWe'll contact you before the visit to let you know our arrival time.\n\nNeed to change it? Call ${info.phone} or reply to this email.\n\n— ${site.name}`,
+      }\n\nReference: ${ref}\nService: ${what}\nDate: ${when}\nAddress: ${d.address}\n\nWe'll contact you before the visit to let you know our arrival time.\n\nNeed to change it? ${info.phone ? `Call ${info.phone} or reply` : "Reply"} to this email.\n\n— ${site.name}`,
     });
   } catch (e) {
     console.error("[booking] email failed (booking saved)", e);

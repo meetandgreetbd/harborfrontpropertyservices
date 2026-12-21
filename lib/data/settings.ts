@@ -66,7 +66,8 @@ export async function getSiteInfo(): Promise<SiteInfo> {
     postalCode: s?.postalCode || site.address.postalCode,
     country: s?.country || site.address.country,
   };
-  const phone = s?.phone || site.phone;
+  // Only a number saved in Admin → Site info is shown; empty means "hide phone everywhere".
+  const phone = s?.phone?.trim() || "";
   const savedHours = Array.isArray(s?.hours) ? (s.hours as DayHours[]) : null;
   const list = (v: string | undefined) =>
     (v ?? "")
@@ -76,7 +77,7 @@ export async function getSiteInfo(): Promise<SiteInfo> {
 
   return {
     phone,
-    phoneHref: s?.phone ? telHref(s.phone) : site.phoneHref,
+    phoneHref: phone ? telHref(phone) : "",
     email: s?.email || site.email,
     address,
     fullAddress: `${address.street}, ${address.city}, ${address.region} ${address.postalCode}`,
@@ -128,4 +129,10 @@ export function groupHours(hours: DayHours[]) {
     }
   }
   return groups;
+}
+
+/** "Something went wrong." + "Please call us on …" only when a phone number is set. */
+export async function sorry(message: string) {
+  const { phone, email } = await getSiteInfo();
+  return phone ? `${message} Please call us on ${phone}.` : `${message} Please try again or email us at ${email}.`;
 }

@@ -12,10 +12,10 @@ function isActive(pathname: string | null, href: string) {
   return pathname === href || pathname === base || pathname.startsWith(base + "/");
 }
 
-/** Main menu: bold, high-contrast links; the current section gets a blue pill + dot. */
+/** Main menu: full-strength ink links; the current section sits in a solid dark pill. */
 export function NavList({ pathname }: { pathname: string | null }) {
   return (
-    <ul className="flex items-center gap-1 text-[0.95rem] font-semibold">
+    <ul className="flex items-center gap-1 text-[0.95rem] font-medium">
       {mainNav.map((item) => {
         const active = isActive(pathname, item.href);
         return (
@@ -24,18 +24,11 @@ export function NavList({ pathname }: { pathname: string | null }) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={clsx(
-                "relative rounded-full px-4 py-2 transition-all duration-200",
-                active ? "bg-brand-50 text-brand" : "text-night hover:bg-brand-50 hover:text-brand",
+                "rounded-[8px] px-3 py-2 transition-colors duration-150",
+                active ? "bg-night text-white" : "text-ink hover:bg-canvas-2",
               )}
             >
               {item.label}
-              <span
-                aria-hidden="true"
-                className={clsx(
-                  "absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-brand transition-opacity",
-                  active ? "opacity-100" : "opacity-0",
-                )}
-              />
             </Link>
           </li>
         );

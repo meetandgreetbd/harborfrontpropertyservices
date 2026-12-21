@@ -56,7 +56,7 @@ async function IndustryContent({ params }: { params: Promise<{ slug: string }> }
         <div className="container-x grid gap-14 md:grid-cols-12">
           <div className="md:col-span-4">
             <h2 className="h-card text-night">Sound familiar?</h2>
-            <ul className="mt-6 space-y-4 border-l border-brand pl-5 text-[1.02rem] text-ink/85">
+            <ul className="mt-6 space-y-4 border-l border-night/20 pl-5 text-[1.02rem] text-ink/85">
               {ind.pains.map((p) => (
                 <li key={p}>{p}</li>
               ))}

@@ -21,7 +21,7 @@ export default function AboutPage() {
       <PageHeader
         crumbs={[{ name: "About", path: "/about" }]}
         eyebrow="About us"
-        title="A local crew that treats your property like it's on our own street."
+        title="A local crew that treats your property like it's on our own street"
       />
 
       <section className="py-20 md:py-24">
@@ -47,7 +47,7 @@ export default function AboutPage() {
                 try to be the easiest vendor you work with.
               </p>
             </div>
-            <p className="mt-10 font-display text-2xl italic text-night">— {site.owner.name}</p>
+            <p className="mt-10 text-xl font-medium text-night">{site.owner.name}</p>
             <p className="text-[0.9rem] text-muted">{site.owner.title}</p>
           </div>
         </div>

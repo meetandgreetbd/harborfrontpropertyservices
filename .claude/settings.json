@@ -10,7 +10,8 @@
       "Write",
       "Glob",
       "Grep",
-      "mcp__plugin_parallax-threejs_playwright-mcp__*"
+      "mcp__plugin_parallax-threejs_playwright-mcp__*",
+      "ClaudeInChromeDomain(github.com)"
     ]
   }
 }

@@ -1,4 +1,4 @@
-import { PhoneLink } from "@/components/ui/ContactInfo";
+import { IfPhone, PhoneLink } from "@/components/ui/ContactInfo";
 import { seoFor } from "@/lib/seo";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { QuoteForm } from "@/components/forms/QuoteForm";
@@ -13,7 +13,7 @@ export default function WorkOrderPage() {
       <PageHeader
         crumbs={[{ name: "Work order", path: "/work-order" }]}
         eyebrow="For property managers & lenders"
-        title="Submit a work order."
+        title="Submit a work order"
         lead={<p>One property per form. Include access details and any photo requirements, and we&apos;ll confirm the schedule by email.</p>}
       />
       <section className="py-16 md:py-20">
@@ -24,8 +24,10 @@ export default function WorkOrderPage() {
           <aside className="md:col-span-4 md:col-start-9">
             <h2 className="h-card text-night">Sending a lot of orders?</h2>
             <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">
-              We can work from your portal, a shared spreadsheet or email — whatever your team already uses. Call{" "}
-              <PhoneLink className="tabular font-medium text-night underline" />{" "}
+              We can work from your portal, a shared spreadsheet or email — whatever your team already uses.{" "}
+              <IfPhone fallback="Get in touch">
+                Call <PhoneLink className="tabular font-medium text-night underline" />
+              </IfPhone>{" "}
               to set up an account with approval limits and monthly billing.
             </p>
           </aside>

@@ -1,67 +1,45 @@
 @import "tailwindcss";
 
 /*
-  Harborfront design tokens — black, blue & white with light borders.
-  night  = near-black (header bands, hero, footer, primary buttons)
-  brand  = blue accent (links, highlights, icons, CTAs)
-  canvas = white / very light grey surfaces
+  Harborfront design tokens.
+  One neutral slate ramp for every surface and all text. Blue is a quiet accent only:
+  links, focus rings, small markers. No gradients, no glows, no second hue.
 */
 @theme {
-  --color-night: #0a0f1c;
-  --color-night-700: #111827;
-  --color-night-600: #1e293b;
+  --color-night: #0d1117;
+  --color-night-700: #161b22;
+  --color-night-600: #21262d;
   --color-canvas: #ffffff;
-  --color-canvas-2: #f4f7fb;
-  --color-brand: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-400: #60a5fa;
-  --color-brand-100: #dbe7ff;
-  --color-brand-50: #eff4ff;
-  --color-cyan: #06b6d4;
-  --color-ink: #0f172a;
-  --color-muted: #64748b;
-  --color-line: #e5e9f0;
+  --color-canvas-2: #f6f7f9;
+  --color-brand: #1f5fbf;
+  --color-brand-700: #184c99;
+  --color-brand-400: #8fb0e0;
+  --color-brand-100: #dfe7f3;
+  --color-brand-50: #f1f4f9;
+  --color-ink: #111418;
+  --color-muted: #5b636e;
+  --color-line: #e3e6ea;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: 8px;
-  --radius-md: 14px;
+  --radius-md: 12px;
 
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 22px 40px -18px rgb(37 99 235 / 0.35);
+  --shadow-card: 0 1px 2px rgb(17 20 24 / 0.04);
+  --shadow-lift: 0 1px 2px rgb(17 20 24 / 0.04), 0 8px 20px -12px rgb(17 20 24 / 0.18);
 
-  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-glow: glow 9s ease-in-out infinite alternate;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0, 0, 1) both;
 
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
       transform: none;
-    }
-  }
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes glow {
-    from {
-      transform: translate3d(-4%, -2%, 0) scale(1);
-      opacity: 0.55;
-    }
-    to {
-      transform: translate3d(5%, 4%, 0) scale(1.12);
-      opacity: 0.85;
     }
   }
 }
@@ -74,7 +52,7 @@
   body {
     @apply bg-canvas text-ink font-sans antialiased;
     /* Inter alternates: cv11 single-storey "a", ss01 open digits */
-    font-feature-settings: "cv11", "ss01";
+    font-feature-settings: "cv11";
     text-rendering: optimizeLegibility;
   }
 
@@ -83,14 +61,14 @@
   h3,
   .font-display {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     text-wrap: balance;
   }
   h1,
   h2,
   .h-hero,
   .h-section {
-    letter-spacing: -0.03em;
+    letter-spacing: -0.022em;
   }
 
   p {
@@ -126,21 +104,22 @@
     @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
   }
 
+  /* Small section label: sentence case, quiet, no tracking */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-brand;
+    @apply inline-flex items-center gap-2 text-[0.875rem] font-medium text-muted;
   }
 
   .h-hero {
-    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.6rem);
-    line-height: 1.04;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+    line-height: 1.06;
   }
   .h-section {
-    font-size: clamp(1.9rem, 1.35rem + 1.9vw, 2.9rem);
-    line-height: 1.1;
+    font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+    line-height: 1.12;
   }
   .h-card {
-    font-size: 1.25rem;
-    line-height: 1.25;
+    font-size: 1.125rem;
+    line-height: 1.3;
   }
 
   .prose-body {
@@ -154,57 +133,25 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Blue gradient text for one highlighted word in headlines */
-  .text-gradient {
-    background: linear-gradient(100deg, #60a5fa, var(--color-brand) 45%, var(--color-cyan));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Vivid blue → cyan gradient for primary buttons and highlight bands */
-  .bg-brand-gradient {
-    background-image: linear-gradient(110deg, var(--color-brand-700), var(--color-brand) 45%, var(--color-cyan));
-  }
-
-  /* Subtle blueprint grid used on dark bands */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-  .bg-grid-light {
-    background-image:
-      linear-gradient(to right, rgb(15 23 42 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
-    background-size: 44px 44px;
-  }
-
   /* Card used for services, industries, steps */
   .card {
     @apply rounded-[var(--radius-md)] border border-line bg-white;
-    box-shadow: var(--shadow-card);
   }
   .card-hover {
-    transition:
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.35s ease,
-      border-color 0.35s ease;
+    transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
   }
   .card-hover:hover {
-    transform: translateY(-6px);
+    border-color: rgb(17 20 24 / 0.22);
     box-shadow: var(--shadow-lift);
-    border-color: var(--color-brand-100);
   }
 
   /* Scroll reveal: elements start hidden, <Reveal> adds .is-visible when they enter the viewport */
   .reveal {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(8px);
     transition:
-      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.5s var(--ease-out),
+      transform 0.5s var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
   }
   .reveal.is-visible {

@@ -100,7 +100,7 @@ function NavItem({ item, active, nested }: { item: Item; active: boolean; nested
         linkBase,
         nested && "py-1.5 pl-9 text-[0.88rem]",
         active
-          ? "bg-brand-gradient text-white shadow-[0_8px_22px_-8px_rgb(37_99_235/0.9)]"
+          ? "bg-white/15 text-white"
           : "text-white/85 hover:bg-white/10 hover:text-white",
       )}
     >

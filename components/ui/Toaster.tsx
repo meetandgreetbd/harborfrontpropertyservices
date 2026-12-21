@@ -60,11 +60,11 @@ function ToastItem({ toast: t }: { toast: Toast }) {
     <div
       role={t.type === "error" ? "alert" : "status"}
       className={clsx(
-        "animate-fade-up pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border bg-white p-4 shadow-[0_18px_50px_-12px_rgb(10_15_28/0.35)]",
-        t.type === "success" ? "border-brand/30" : "border-red-200",
+        "animate-fade-up pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-[12px] border bg-white p-4 shadow-[0_8px_24px_-12px_rgb(17_20_24/0.25)]",
+        t.type === "success" ? "border-line" : "border-red-200",
       )}
     >
-      <Icon size={22} strokeWidth={1.8} aria-hidden="true" className={clsx("mt-0.5 shrink-0", t.type === "success" ? "text-brand-700" : "text-red-700")} />
+      <Icon size={22} strokeWidth={1.8} aria-hidden="true" className={clsx("mt-0.5 shrink-0", t.type === "success" ? "text-emerald-700" : "text-red-700")} />
       <div className="min-w-0 flex-1">
         <p className="font-semibold text-night">{t.title}</p>
         {t.message && <p className="mt-1 text-[0.88rem] leading-snug text-muted">{t.message}</p>}

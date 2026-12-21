@@ -5,7 +5,7 @@ import { leadSchema, type Lead, type LeadFormState } from "@/lib/validations/lea
 import { site } from "@/lib/site";
 import { db } from "@/lib/db";
 import { sendMail } from "@/lib/email";
-import { getSiteInfo } from "@/lib/data/settings";
+import { getSiteInfo, sorry } from "@/lib/data/settings";
 
 /**
  * Handles quote requests and work orders.
@@ -40,7 +40,7 @@ export async function submitLead(_prev: LeadFormState, formData: FormData): Prom
     console.error("[lead] database save failed", err);
     return {
       status: "error",
-      message: `Something went wrong sending your request. Please call us on ${(await getSiteInfo()).phone}.`,
+      message: await sorry("Something went wrong sending your request."),
       values: raw,
     };
   }
@@ -138,7 +138,7 @@ async function deliver(lead: Lead, leadId: string) {
       subject: `We received your request — ${site.name}`,
       text: `Hi ${lead.name.split(" ")[0]},\n\nThanks for getting in touch. We've received your ${
         lead.kind === "work-order" ? "work order" : "request"
-      } for ${lead.address} and will get back to you shortly, usually the same business day.\n\nIf it's urgent, call us on ${info.phone}.\n\n— ${site.owner.name}\n${site.name}`,
+      } for ${lead.address} and will get back to you shortly, usually the same business day.\n\n${info.phone ? `If it's urgent, call us on ${info.phone}.\n\n` : ""}— ${site.owner.name}\n${site.name}`,
     });
   }
 }

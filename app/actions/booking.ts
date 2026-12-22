@@ -38,7 +38,7 @@ const bookingSchema = z.object({
 });
 
 /** Customers book a day only; the date is what they see everywhere. */
-const fmtWhen = (d: Date) => new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(d);
+const fmtWhen = (d: Date) => new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: site.timeZone }).format(d);
 
 export async function createBooking(_prev: BookingState, fd: FormData): Promise<BookingState> {
   const raw = Object.fromEntries([...fd.entries()].filter(([, v]) => typeof v === "string")) as Record<string, string>;
@@ -135,7 +135,7 @@ export async function createBooking(_prev: BookingState, fd: FormData): Promise<
       to: info.notify.emails.join(", "),
       replyTo: d.email,
       subject: `New ${instant ? "booking" : "booking request"} ${ref}: ${what} — ${when}`,
-      text: `${kindText} ${ref}\n\nDate: ${when} (customer chose the date only — provisional arrival ${new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(start)}; call to agree a time)\nService: ${what}\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nAddress: ${d.address}\n${d.access ? `Access: ${d.access}\n` : ""}${d.notes ? `\nNotes:\n${d.notes}\n` : ""}\nOpen in admin: ${site.url}/admin/leads`,
+      text: `${kindText} ${ref}\n\nDate: ${when} (customer chose the date only — provisional arrival ${new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: site.timeZone, timeZoneName: "short" }).format(start)}; call to agree a time)\nService: ${what}\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nAddress: ${d.address}\n${d.access ? `Access: ${d.access}\n` : ""}${d.notes ? `\nNotes:\n${d.notes}\n` : ""}\nOpen in admin: ${site.url}/admin/leads`,
     });
     if (info.notify.customerConfirmations)
       await sendMail({

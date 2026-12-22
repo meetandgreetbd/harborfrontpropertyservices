@@ -12,7 +12,7 @@ export function PhoneField({ defaultValue, error }: { defaultValue: string; erro
 
   return (
     <div>
-      <Label htmlFor="phoneLocal" hint={code === "+1" ? "10 digits" : "without the leading 0"}>
+      <Label htmlFor="phoneLocal" hint={`Optional, leave empty to hide it · ${code === "+1" ? "10 digits" : "without the leading 0"}`}>
         Business phone
       </Label>
       <div className="mt-1.5 flex gap-2">

@@ -1,7 +1,7 @@
 /**
  * Online booking: availability engine + slot locks.
  *
- * Times use the server's local time zone (set TZ for the business, e.g. TZ=America/Chicago, in production).
+ * Times use the server's local time zone, BUSINESS_TIME_ZONE if set (see next.config.mjs), else the server's default zone.
  * A booking occupies its visit length + the service's buffer, rounded up to 15-minute blocks. Each block is a
  * BookingSlot row with a UNIQUE slotStart, so the database itself rejects two bookings for the same time.
  */

@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { kindLabel, priorityMeta, statusMeta } from "@/lib/leads";
+import { site } from "@/lib/site";
 
 export function AdminHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: React.ReactNode }) {
   return (
@@ -52,11 +53,11 @@ export function PriorityLabel({ priority }: { priority: string }) {
 }
 
 export function formatDateTime(d: Date) {
-  return new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(d);
+  return new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: site.timeZone, timeZoneName: "short" }).format(d);
 }
 
 export function formatDate(d: Date) {
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(d);
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: site.timeZone, timeZoneName: "short" }).format(d);
 }
 
 export function AdminLoading() {

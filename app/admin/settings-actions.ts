@@ -24,21 +24,29 @@ const url = z
   .refine((v) => v === "" || /^https?:\/\/[^\s]+\.[^\s]+/i.test(v), "Use a full link starting with https://");
 
 const siteInfoSchema = z.object({
+  // Optional: empty hides the phone everywhere on the site.
   phone: z
     .string()
     .trim()
     .max(40)
-    .refine((v) => v.length > 0, "Enter the business phone")
+    .default("")
     .refine((v) => {
       const digits = v.replace(/\D/g, "").length;
       return v === "" || (v.startsWith("+") ? digits >= 8 && digits <= 15 : digits === 10);
     }, "Check the number: 10 digits for US/Canada, or the full number after the country code"),
-  email: z.email("Enter a valid email").max(200),
+  // Optional: empty uses the default address from lib/site.ts.
+  email: z.union([z.literal(""), z.email("Enter a valid email").max(200)]).default(""),
   street: text(200),
   city: text(100),
   region: text(60),
   postalCode: text(20),
-  country: z.string().trim().length(2, "Two-letter code, e.g. US").default("US"),
+  // Optional: empty falls back to US.
+  country: z
+    .string()
+    .trim()
+    .default("")
+    .transform((v) => v || "US")
+    .refine((v) => /^[a-z]{2}$/i.test(v), "Two-letter code, e.g. US"),
   lat: coord(-90, 90),
   lng: coord(-180, 180),
   notifyEmails: z

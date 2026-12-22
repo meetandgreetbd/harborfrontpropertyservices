@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { CalendarCheck, ArrowRight } from "lucide-react";
 import { site } from "@/lib/site";
-import { getPublishedAreas, getServices } from "@/lib/data/catalog";
+import { getServices } from "@/lib/data/catalog";
 import { industries } from "@/lib/industries";
 import { Logo } from "./Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -14,7 +14,7 @@ async function CopyrightYear() {
 }
 
 export async function Footer() {
-  const [services, publishedAreas] = await Promise.all([getServices(), getPublishedAreas()]);
+  const services = await getServices();
   return (
     <footer className="bg-night text-white/80">
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
@@ -50,16 +50,6 @@ export async function Footer() {
               {i.name}
             </FooterLink>
           ))}
-          {publishedAreas.length > 0 && (
-            <>
-              <li className="pt-4 text-[0.85rem] font-medium text-white/50">Areas</li>
-              {publishedAreas.map((a) => (
-                <FooterLink key={a.slug} href={`/service-areas/${a.slug}`}>
-                  {a.city}
-                </FooterLink>
-              ))}
-            </>
-          )}
         </FooterCol>
 
         <FooterCol title="Company" className="md:col-span-3">

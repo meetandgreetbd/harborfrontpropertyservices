@@ -79,7 +79,7 @@ export function SiteInfoForm({
       <Card title="Contact details" description="Shown in the header, contact page, call buttons and Google's business listing data (schema).">
         <div className="grid gap-4 sm:grid-cols-2">
           <PhoneField defaultValue={values.phone} error={err("phone")} />
-          <Field label="Public email" name="email" type="email" defaultValue={values.email} error={err("email")} placeholder="office@yourdomain.com" />
+          <Field label="Public email" name="email" type="email" defaultValue={values.email} error={err("email")} placeholder="info@harborfrontpropertyservices.com" hint="Optional" />
         </div>
       </Card>
 
@@ -91,7 +91,7 @@ export function SiteInfoForm({
           <Field label="ZIP" name="postalCode" defaultValue={values.postalCode} error={err("postalCode")} />
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Country" name="country" defaultValue={values.country} error={err("country")} maxLength={2} hint="2 letters" />
+          <Field label="Country" name="country" defaultValue={values.country} error={err("country")} maxLength={2} hint="optional · 2 letters" placeholder="US" />
           <Field label="Latitude" name="lat" inputMode="decimal" defaultValue={values.lat} error={err("lat")} hint="optional" placeholder="32.7767" />
           <Field label="Longitude" name="lng" inputMode="decimal" defaultValue={values.lng} error={err("lng")} hint="optional" placeholder="-96.7970" />
         </div>

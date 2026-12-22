@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { db } from "@/lib/db";
+import { site } from "@/lib/site";
 import { can, requireAdmin } from "@/lib/auth";
 import { leadStatuses, openStatuses } from "@/lib/leads";
 import type { Prisma } from "@/lib/generated/prisma/client";
@@ -150,7 +151,7 @@ function todayRange(): [Date, Date] {
 }
 
 function timeOnly(d: Date) {
-  return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(d);
+  return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: site.timeZone, timeZoneName: "short" }).format(d);
 }
 
 function Stat({ label, value, href, highlight }: { label: string; value: number; href: string; highlight?: boolean }) {

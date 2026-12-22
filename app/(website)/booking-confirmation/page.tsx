@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { CalendarCheck, CheckCircle2, MapPin, Phone } from "lucide-react";
 import { db } from "@/lib/db";
+import { site } from "@/lib/site";
 import { IfPhone, PhoneLink, PhoneText } from "@/components/ui/ContactInfo";
 import { pageMeta } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
@@ -47,7 +48,7 @@ async function Confirmation({ searchParams }: { searchParams: Promise<Record<str
   const confirmed = booking.serviceRef?.bookingMode === "INSTANT" || booking.status === "scheduled";
   // Customers book a date only; the arrival time is agreed afterwards, so show the day.
   const when = booking.scheduledFor
-    ? new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(booking.scheduledFor)
+    ? new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: site.timeZone }).format(booking.scheduledFor)
     : "";
 
   return (

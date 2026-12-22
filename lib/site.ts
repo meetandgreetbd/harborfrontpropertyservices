@@ -6,17 +6,31 @@
  * TODO(owner): replace every value marked TODO with the real business details
  * before launch. Use the exact same spelling on Google Business Profile.
  */
+/** An IANA zone name if valid ("America/Chicago"), else undefined so the server default is used. */
+function validTimeZone(v: string | undefined) {
+  if (!v?.trim()) return undefined;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: v.trim() });
+    return v.trim();
+  } catch {
+    console.warn(`BUSINESS_TIME_ZONE="${v}" is not a valid time zone; using the server default.`);
+    return undefined;
+  }
+}
+
 export const site = {
   name: "Harborfront Property Services",
   legalName: "Harborfront Property Services LLC", // TODO: confirm legal name
   url: "https://harborfrontpropertyservices.com",
   tagline: "Property care, made simple.",
+  // Dates and times (leads, dashboard, bookings, emails) use BUSINESS_TIME_ZONE when set, else the server's default zone.
+  timeZone: validTimeZone(process.env.BUSINESS_TIME_ZONE),
   description:
     "Property maintenance, repairs, inspections and turnovers for property managers, lenders, investors and owners. Licensed, insured, and photo-documented on every job.",
 
   phone: "(000) 000-0000", // TODO: real phone
   phoneHref: "tel:+10000000000", // TODO: real phone in E.164
-  email: "office@harborfrontpropertyservices.com", // TODO: confirm inbox
+  email: "info@harborfrontpropertyservices.com",
 
   address: {
     street: "123 Example St, Suite 100", // TODO: real commercial address (not an apartment)
@@ -54,6 +68,13 @@ export const site = {
 } as const;
 
 export type Site = typeof site;
+
+/** The time zone actually in use, e.g. { zone: "America/Chicago", abbr: "CST", source: "BUSINESS_TIME_ZONE" }. */
+export function timeZoneInfo(at = new Date()) {
+  const zone = site.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const abbr = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "short" }).formatToParts(at).find((p) => p.type === "timeZoneName")?.value ?? zone;
+  return { zone, abbr, source: site.timeZone ? ("BUSINESS_TIME_ZONE" as const) : ("server default" as const) };
+}
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
 

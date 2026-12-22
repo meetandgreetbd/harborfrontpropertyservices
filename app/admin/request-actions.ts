@@ -24,7 +24,7 @@ const dateTimeLocal = z
   .transform((v) => (v === "" ? null : new Date(v)));
 
 const fmt = (d: Date | null) =>
-  d ? new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(d) : "not set";
+  d ? new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: site.timeZone, timeZoneName: "short" }).format(d) : "not set";
 
 // ───────────── Update a request ─────────────
 
